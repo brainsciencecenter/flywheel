@@ -27,7 +27,12 @@ then
      exit 1
 fi
 
-ViewLabelsJsonFile="${TmpDir}/ViewLabels.json"
+if [ "$TmpDir" = '/tmp' ]
+then
+    ViewLabelsJsonFile=$(mktemp "ViewLabels-XXXXXXX.json")
+else
+    ViewLabelsJsonFile="${TmpDir}/ViewLabels.json"
+fi
 
 Group=$(echo "$1" | cut -f 1 -d /)
 Project=$(echo "$1" | cut -f 2 -d /)
