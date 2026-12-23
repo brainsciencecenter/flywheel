@@ -37,7 +37,7 @@ fi
 Group=$(echo "$1" | cut -f 1 -d /)
 Project=$(echo "$1" | cut -f 2 -d /)
 
-if [ -n "$opt_f" ] || [ ! -e "$ViewLabelsJsonFile" ]
+if [ -n "$opt_f" ] || [ ! -e "$ViewLabelsJsonFile" ] || [ ! -s "$ViewLabelsJsonFile" ]
 then
     FieldNames=(
 	project.group.label
